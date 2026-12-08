@@ -206,12 +206,12 @@ const Contact = () => {
               <div>
                 <label htmlFor="name" className="block text-xs font-medium mb-2" style={{ color: 'var(--text-muted)' }}>Your Name</label>
                 <input type="text" id="name" name="name" value={formData.name} onChange={handleChange}
-                  className="form-input" placeholder="Rahul Sharma" required />
+                  className="form-input" required />
               </div>
               <div>
                 <label htmlFor="email" className="block text-xs font-medium mb-2" style={{ color: 'var(--text-muted)' }}>Your Email</label>
                 <input type="email" id="email" name="email" value={formData.email} onChange={handleChange}
-                  className="form-input" placeholder="rahul@example.com" required />
+                  className="form-input" required />
               </div>
               <div>
                 <label htmlFor="message" className="block text-xs font-medium mb-2" style={{ color: 'var(--text-muted)' }}>Message</label>
