@@ -27,7 +27,7 @@ const projects = [
     accent: 'from-emerald-400 to-teal-500',
     accentH: 160,
     github: 'https://github.com/Arihantshukla98',
-    live: null,
+    live: 'https://quishguard-frontend.onrender.com/',
     metrics: [
       { label: 'Frontend', value: 'React' },
       { label: 'Backend', value: 'Java Spring' },
@@ -247,17 +247,19 @@ const Projects = () => {
 
               {/* Action Buttons inside Modal */}
               <div className="flex flex-col sm:flex-row items-center gap-3 pt-6 border-t border-[var(--surface-border)] mt-4">
-                <a
-                  href={activeProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary w-full sm:flex-1 flex items-center justify-center gap-2 text-xs font-semibold py-2.5 px-4 rounded-xl cursor-pointer border-none"
-                >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-                  </svg>
-                  Repository
-                </a>
+                {activeProject.github && (
+                  <a
+                    href={activeProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary w-full sm:flex-1 flex items-center justify-center gap-2 text-xs font-semibold py-2.5 px-4 rounded-xl cursor-pointer border-none"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
+                    </svg>
+                    Repository
+                  </a>
+                )}
                 {activeProject.live && (
                   <a
                     href={activeProject.live}
@@ -290,63 +292,13 @@ const Projects = () => {
                 </svg>
               </button>
 
-              {/* Content depending on project ID */}
-              {activeProject.id === 'campusconnect' ? (
+              {/* Live Website Preview */}
+              {activeProject.live && (
                 <div className="w-full h-full flex flex-col gap-3 animate-fade-in">
                   <div className="flex items-center justify-between text-xs text-[var(--text-secondary)] bg-[rgba(255,255,255,0.02)] px-4 py-2.5 rounded-xl border border-[var(--surface-border)]">
                     <span className="mono flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      Live Preview: campus-connect-one-indol.vercel.app
-                    </span>
-                    <a
-                      href="https://campus-connect-one-indol.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--accent)] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
-                    >
-                      Open Link ↗
-                    </a>
-                  </div>
-                  <div className="flex-1 rounded-2xl overflow-hidden border border-[var(--surface-border)] bg-[var(--surface)] relative shadow-inner">
-                    <iframe
-                      src="https://campus-connect-one-indol.vercel.app"
-                      className="w-full h-full border-none"
-                      title="CampusConnect Live Website Preview"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              ) : activeProject.id === 'qrsafe' ? (
-                /* Simulated Threat Detection Scanner Console */
-                <div className="w-full h-full rounded-2xl border border-[var(--surface-border)] bg-[#04060a] p-6 font-mono text-[10px] sm:text-xs flex flex-col gap-4 shadow-2xl relative overflow-hidden animate-fade-in">
-                  <div className="flex justify-between items-center border-b border-white/10 pb-3 text-[var(--text-secondary)]">
-                    <span className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-                      CORE DETECTOR SCANNER STATUS: ACTIVE
-                    </span>
-                    <span>ThreatScore: 0.89</span>
-                  </div>
-                  <div className="flex-1 flex flex-col gap-2 overflow-y-auto text-emerald-400 leading-relaxed pr-2">
-                    <p className="text-[var(--text-muted)]">[08:42:01] Initializing ML Heuristic models...</p>
-                    <p className="text-[var(--text-muted)]">[08:42:02] Hooking Threat Intelligence API feeds (RDAP, VirusTotal)...</p>
-                    <p>[08:42:03] Payload received: Scanned QR code matrix data</p>
-                    <p className="text-yellow-400">[08:42:04] [REDIRECTS] Payload resolves to redirect-chain: bit.ly {'->'} suspicious-phish.net</p>
-                    <p className="text-yellow-400">[08:42:04] [RDAP] Target domain age: 12 days. Registrar: NameSilo (Suspicious flag)</p>
-                    <p className="text-yellow-400">[08:42:05] [ML-MODEL] Classifier score: 94.2% phishing likelihood (Entropy high)</p>
-                    <p className="text-red-500 font-bold">[08:42:05] [BLOCKING ALERT] QUISHING THREAT DETECTED. Real-time shield blocked payload.</p>
-                  </div>
-                  <div className="border-t border-white/10 pt-3 text-[var(--text-muted)] flex justify-between">
-                    <span>Target: Android/iOS QR Matrix</span>
-                    <span>System Shield: V1.0.4</span>
-                  </div>
-                </div>
-              ) : (
-                /* NagarSeva AI Live Website Preview */
-                <div className="w-full h-full flex flex-col gap-3 animate-fade-in">
-                  <div className="flex items-center justify-between text-xs text-[var(--text-secondary)] bg-[rgba(255,255,255,0.02)] px-4 py-2.5 rounded-xl border border-[var(--surface-border)]">
-                    <span className="mono flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      Live Preview: nagarseva-rq5o.onrender.com
+                      Live Preview: {new URL(activeProject.live).hostname}
                     </span>
                     <a
                       href={activeProject.live}
@@ -361,7 +313,7 @@ const Projects = () => {
                     <iframe
                       src={activeProject.live}
                       className="w-full h-full border-none bg-white"
-                      title="NagarSeva AI Live Website Preview"
+                      title={`${activeProject.title} Live Website Preview`}
                       loading="lazy"
                     />
                   </div>

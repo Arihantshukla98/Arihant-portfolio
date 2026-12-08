@@ -63,7 +63,7 @@ const ResumePage = () => {
           <section>
             <h2 className="text-xl font-bold mb-4 pb-2 border-b" style={{ color: 'var(--text-primary)', borderColor: 'var(--surface-border)' }}>Professional Summary</h2>
             <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Computer Science and Engineering student with a CGPA of <strong>8.75</strong> and a strong foundation in Data Structures & Algorithms, Object-Oriented Programming, DBMS, and Software Development. Experienced in building web applications using React.js, Express.js, and MongoDB, along with machine learning and Java-based application development. <strong>SAP Certified Backend Developer</strong> with hands-on experience in REST APIs, cloud technologies, and software development. Passionate about problem-solving, with <strong>180+ LeetCode</strong> problems solved, and building technology solutions.
+              Computer Science and Engineering student with a CGPA of <strong>8.82</strong> and a strong foundation in Data Structures & Algorithms, Object-Oriented Programming, DBMS, and Software Development. Experienced in building web applications using React.js, Express.js, and MongoDB, along with machine learning and Java-based application development. <strong>SAP Certified Backend Developer</strong> with hands-on experience in REST APIs, cloud technologies, and software development. Passionate about problem-solving and building technology solutions.
             </p>
           </section>
 
@@ -73,32 +73,12 @@ const ResumePage = () => {
             <div className="space-y-4">
               <div className="flex justify-between items-start gap-4">
                 <div>
-                  <h3 className="font-semibold text-base" style={{ color: 'var(--text-primary)' }}>B.E in Computer Science and Engineering</h3>
-                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>New Horizon College of Engineering, Bengaluru</p>
+                  <h3 className="font-semibold text-base" style={{ color: 'var(--text-primary)' }}>B.E. Computer Engineering</h3>
+                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>New Horizon College of Engineering, Bangalore, Karnataka</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>CGPA: 8.75</p>
+                  <p className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>CGPA: 8.82 (6th sem)</p>
                   <p className="text-xs" style={{ color: 'var(--text-muted)' }}>2023 - 2027</p>
-                </div>
-              </div>
-              <div className="flex justify-between items-start gap-4">
-                <div>
-                  <h3 className="font-semibold text-base" style={{ color: 'var(--text-primary)' }}>Higher Secondary School</h3>
-                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Saraswati Vidya Mandir School</p>
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>70%</p>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>2022</p>
-                </div>
-              </div>
-              <div className="flex justify-between items-start gap-4">
-                <div>
-                  <h3 className="font-semibold text-base" style={{ color: 'var(--text-primary)' }}>Secondary School</h3>
-                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Saraswati Vidya Mandir School</p>
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>80%</p>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>2020</p>
                 </div>
               </div>
             </div>
@@ -151,7 +131,6 @@ const ResumePage = () => {
               <li><strong style={{ color: 'var(--text-primary)' }}>Frontend:</strong> HTML5, CSS3, React.js, Tailwind CSS</li>
               <li><strong style={{ color: 'var(--text-primary)' }}>Backend:</strong> Express.js, REST APIs</li>
               <li><strong style={{ color: 'var(--text-primary)' }}>Databases:</strong> MySQL, MongoDB</li>
-              <li><strong style={{ color: 'var(--text-primary)' }}>Machine Learning:</strong> Scikit-Learn, Pandas, NumPy, XGBoost</li>
               <li><strong style={{ color: 'var(--text-primary)' }}>Core Skills:</strong> Data Structures & Algorithms, OOP, Problem Solving (180+ LeetCode Problems Solved)</li>
               <li><strong style={{ color: 'var(--text-primary)' }}>Cloud & Tools:</strong> AWS, Git, GitHub</li>
             </ul>
