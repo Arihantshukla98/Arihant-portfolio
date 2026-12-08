@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { certificates } from '../siteData';
-import HolographicSphere from './HolographicSphere';
 
 // ─── Lightbox Modal ────────────────────────────────────────────────────────
 const Lightbox = ({ cert, onClose }) => {
@@ -84,7 +83,6 @@ const CertFallback = ({ icon, title, issuer }) => (
 
 // ─── Main Component ────────────────────────────────────────────────────────
 const Certificates = () => {
-  const [viewMode, setViewMode] = useState('dome'); // 'dome' or 'grid'
   const [imageErrors, setImageErrors] = useState({});
   const [expanded, setExpanded] = useState(null);
   const [visibleCount, setVisibleCount] = useState(4);
@@ -112,58 +110,17 @@ const Certificates = () => {
 
         <div className="container mx-auto px-6 relative z-10">
           {/* Header */}
-          <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <h2 className="text-3xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-                Credentials &{' '}
-                <span className="text-gradient">Certifications</span>
-              </h2>
-              <p className="max-w-xl text-base" style={{ color: 'var(--text-secondary)' }}>
-                {certificates.length} verified certifications from AWS, Google, SAP, and NPTEL.
-              </p>
-            </div>
-
-            {/* View Mode Switcher */}
-            <div className="flex gap-3 bg-[rgba(255,255,255,0.03)] border border-[var(--surface-border)] p-1 rounded-full w-fit">
-              <button
-                onClick={() => setViewMode('dome')}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer border-none ${
-                  viewMode === 'dome'
-                    ? 'bg-[var(--accent)] text-[var(--text-on-accent)]'
-                    : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
-                </svg>
-                3D Showcase
-              </button>
-              <button
-                onClick={() => setViewMode('grid')}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer border-none ${
-                  viewMode === 'grid'
-                    ? 'bg-[var(--accent)] text-[var(--text-on-accent)]'
-                    : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-                List Grid
-              </button>
-            </div>
+          <div className="mb-10">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
+              Credentials &{' '}
+              <span className="text-gradient">Certifications</span>
+            </h2>
+            <p className="max-w-xl text-base" style={{ color: 'var(--text-secondary)' }}>
+              {certificates.length} verified certifications from AWS, Google, SAP, and NPTEL.
+            </p>
           </div>
 
-          {/* Conditional Rendering based on viewMode */}
-          {viewMode === 'dome' ? (
-            <div 
-              className="rounded-3xl overflow-hidden border animate-fade-in" 
-              style={{ borderColor: 'var(--surface-border)', borderRadius: 'var(--radius)' }}
-            >
-              <HolographicSphere certificates={certificates} />
-            </div>
-          ) : (
-            <div className="animate-fade-in">
+          <div className="animate-fade-in">
               {/* Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
                 {certificates.slice(0, visibleCount).map((cert, idx) => (
@@ -268,8 +225,7 @@ const Certificates = () => {
                   </button>
                 </div>
               )}
-            </div>
-          )}
+          </div>
         </div>
       </section>
     </>
